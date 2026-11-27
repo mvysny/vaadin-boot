@@ -56,7 +56,7 @@ public final class Util {
      * @param url the URL to download from.
      * @param charset the charset to use.
      * @return the file contents
-     * @throws IOException
+     * @throws IOException if the file cannot be read
      */
     @NotNull
     public static String toString(@NotNull URL url, @NotNull Charset charset) throws IOException {
