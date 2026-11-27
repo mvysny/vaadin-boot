@@ -37,7 +37,7 @@ class MyJavalinServletTest {
                 .absolutePath
         val ctx = server!!.addWebapp("", docBase)
         Tomcat.addServlet(ctx, "restServlet", MyJavalinServlet())
-        ctx.addServletMappingDecoded("/rest/*", "restServlet")
+        ctx.addServletMapping("/rest/*", "restServlet")
         server!!.start()
     }
 
