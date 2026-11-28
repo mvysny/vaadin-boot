@@ -55,3 +55,9 @@ tasks.withType<Test> {
 application {
     mainClass = "com.example.Main"
 }
+
+// Silences "use of default constructor, which does not provide a comment"; doclint can't turn
+// off that one check, only its whole "missing" group.
+tasks.javadoc {
+    (options as StandardJavadocDocletOptions).addBooleanOption("Xdoclint:all,-missing", true)
+}

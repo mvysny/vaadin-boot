@@ -166,7 +166,7 @@ public class TomcatWebServer implements WebServer {
      * discovers the app's <code>@WebServlet</code>/<code>@WebListener</code> (e.g. a Javalin servlet).
      * <br/>
      * This does <b>not</b> cover Vaadin's own <code>@WebListener</code> (which auto-registers the
-     * {@link com.vaadin.flow.server.VaadinServlet}) — that lives in <code>flow-server.jar</code>, which is
+     * {@code VaadinServlet}) — that lives in <code>flow-server.jar</code>, which is
      * never mounted here; see {@link #registerVaadinServletDeployer(Context)}.
      * @param root the virtual WAR
      * @throws IOException on I/O error.
@@ -197,7 +197,7 @@ public class TomcatWebServer implements WebServer {
     private static final String VAADIN_SERVLET_CONTEXT_LISTENERS = "com.vaadin.flow.server.startup.ServletContextListeners";
 
     /**
-     * Registers Vaadin's {@code ServletContextListeners} so the {@link com.vaadin.flow.server.VaadinServlet}
+     * Registers Vaadin's {@code ServletContextListeners} so the {@code VaadinServlet}
      * is auto-deployed even when the app declares no servlet of its own — matching the Jetty behavior.
      * <br/>
      * Why register it by hand instead of letting it be scanned: embedded Tomcat scans the app's own classes

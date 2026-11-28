@@ -59,10 +59,6 @@ subprojects {
             withSourcesJar()
         }
 
-        tasks.withType<Javadoc> {
-            isFailOnError = false
-        }
-
         tasks.withType<JavaCompile> {
             options.isDeprecation = true
         }
