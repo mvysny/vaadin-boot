@@ -42,7 +42,7 @@ Every fact lives in exactly one of these; the others link to it.
 
 ## Conventions
 
-- **Java 21+, Vaadin 24+, `jakarta.servlet`.** Older lines are v10–v13 on Java 11/17; the compatibility chart is in `README.md`.
+- **Java 21+, latest Vaadin (24+ believed to work), `jakarta.servlet`.** Older lines are v10–v13 on Java 11/17; the compatibility chart is in `README.md`.
 - **External versions live in `gradle/libs.versions.toml`**, never in a subproject's `build.gradle.kts`; the project version is `allprojects { version = }` in the root one, `-SNAPSHOT` meaning unreleased.
 - **Every publishable subproject calls `configureMavenCentral(artifactId)`** — the root's extension function wires the sources/javadoc jars, the POM and GPG signing; artifactId = module name, group `com.github.mvysny.vaadin-boot`.
 - **A container upgrade is not committed until `./test/system.rb` is green.** The system tests are the release gate.

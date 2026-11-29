@@ -88,6 +88,9 @@ Compatibility chart:
 | 13.x                | Java 17+ | jakarta.servlet  | Vaadin 24+       | 12.x  | 11.x   |
 | 13.6+               | Java 21+ | jakarta.servlet  | Vaadin 24+       | 12.1+ | 11.0+  |
 
+Only the latest Vaadin is officially supported and tested; older Vaadin 24+ versions are
+believed to work.
+
 See the [Vaadin-Boot Git Tags](https://github.com/mvysny/vaadin-boot/tags) for the list of
 released Vaadin-Boot versions.
 
@@ -204,9 +207,9 @@ Gradle project, `Main` class, `webapp/ROOT` marker and a starter view for you.
 
 Very basic example apps using Vaadin Boot:
 
-* Vaadin 24, Gradle: [vaadin-boot-example-gradle](https://github.com/mvysny/vaadin-boot-example-gradle)
-* Vaadin 24, Maven: [vaadin-boot-example-maven](https://github.com/mvysny/vaadin-boot-example-maven)
-* Vaadin 24, Maven, Tomcat: [vaadin-boot-example-maven-tomcat](https://github.com/mvysny/vaadin-boot-example-maven-tomcat)
+* Latest Vaadin, Gradle: [vaadin-boot-example-gradle](https://github.com/mvysny/vaadin-boot-example-gradle)
+* Latest Vaadin, Maven: [vaadin-boot-example-maven](https://github.com/mvysny/vaadin-boot-example-maven)
+* Latest Vaadin, Maven, Tomcat: [vaadin-boot-example-maven-tomcat](https://github.com/mvysny/vaadin-boot-example-maven-tomcat)
 * Vaadin 23, Gradle: [vaadin-boot-example-gradle](https://github.com/mvysny/vaadin-boot-example-gradle), the v23 branch.
 * Vaadin 23, Maven: [vaadin-boot-example-maven](https://github.com/mvysny/vaadin-boot-example-maven), the v23 branch.
 * Vaadin 14, Gradle: [vaadin14-boot-example-gradle](https://github.com/mvysny/vaadin14-boot-example-gradle)
@@ -215,7 +218,7 @@ Very basic example apps using Vaadin Boot:
 
 More advanced examples, demoing both security and SQL access:
 
-* Vaadin 24, Gradle: [vaadin-simple-security-example](https://github.com/mvysny/vaadin-simple-security-example)
+* Latest Vaadin, Gradle: [vaadin-simple-security-example](https://github.com/mvysny/vaadin-simple-security-example)
 * All [Karibu-DSL](https://github.com/mvysny/karibu-dsl) example apps run on Vaadin-Boot, too.
 
 ## Preparing environment
