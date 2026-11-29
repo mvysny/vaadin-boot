@@ -169,6 +169,21 @@ the webapp folder location based on the app zip file structure or your dev env f
 `webapp` location also doesn't depend on a CWD (current working directory) which is important for Intellij IDEA: in multi-module projects,
 IDEA is dumb to insist to setting CWD to the root of the project, not to the module.
 
+### PWA icon
+
+The PWA icon is the one static file that does *not* go to `webapp/`. Put it to
+`src/main/resources/META-INF/resources/` instead: the default `@PWA(iconPath = "icons/icon.png")`
+means `src/main/resources/META-INF/resources/icons/icon.png`.
+
+The production build (`-Pvaadin.productionMode` in Gradle, the `build-frontend` goal in Maven)
+generates all icon sizes from that file ahead of time, and it looks for the file on the classpath only,
+never in `webapp/`. When it can't find the file, it generates the icons from Vaadin's logo instead, without
+a warning, and your app then shows Vaadin's logo in the favicons, the web manifest and the iOS splash screens.
+Dev mode generates no icons ahead of time and shows your own icon, which hides the problem until production.
+`META-INF/resources/` is the one folder that both the production build and the running app search.
+
+Everything else, `favicon.ico` included, stays in `webapp/`.
+
 ### Command-line Args
 
 At the moment it's "Do it yourself". Good start
