@@ -88,8 +88,7 @@ Compatibility chart:
 | 13.x                | Java 17+ | jakarta.servlet  | Vaadin 24+       | 12.x  | 11.x   |
 | 13.6+               | Java 21+ | jakarta.servlet  | Vaadin 24+       | 12.1+ | 11.0+  |
 
-Only the latest Vaadin is officially supported and tested; older Vaadin 24+ versions are
-believed to work.
+Only the latest Vaadin is officially supported and tested; Vaadin 24.x is believed to work.
 
 See the [Vaadin-Boot Git Tags](https://github.com/mvysny/vaadin-boot/tags) for the list of
 released Vaadin-Boot versions.
