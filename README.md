@@ -380,8 +380,8 @@ Javalin brings its own Jetty, which the exclusions below strip so that the conta
 starts is the only one on the classpath.
 
 Add Javalin to your build script:
-```groovy
-    implementation("io.javalin:javalin:7.2.4") {
+```kotlin
+    implementation("io.javalin:javalin:7.3.0") {
         exclude(group = "org.eclipse.jetty")
         exclude(group = "org.eclipse.jetty.ee10")
         exclude(group = "org.eclipse.jetty.ee10.websocket")
@@ -450,6 +450,8 @@ class EmptyResource : Resource() {
 ```
 
 A working version of this test ships with the repo at [`testapp-kotlin/src/test/kotlin/com/example/MyJavalinServletTest.kt`](testapp-kotlin/src/test/kotlin/com/example/MyJavalinServletTest.kt), including imports.
+The test above starts Jetty, so it only works with `vaadin-boot`; with `vaadin-boot-tomcat`, start the REST servlet in an embedded Tomcat instead, as
+[`testapp-kotlin-tomcat/src/test/kotlin/com/example/MyJavalinServletTest.kt`](testapp-kotlin-tomcat/src/test/kotlin/com/example/MyJavalinServletTest.kt) does.
 
 ### Adding More Servlets
 
