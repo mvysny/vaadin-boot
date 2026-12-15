@@ -1,6 +1,8 @@
 .idea
 .gradle
 build
+# the Vaadin Gradle plugin generates sw.ts and vaadin-dev-server-settings.json into target/
+target
 **/src/main/frontend/generated
 out
 
