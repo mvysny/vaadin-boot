@@ -40,11 +40,11 @@ home page for more details.
 
 ## Maven
 
-> **Warning:** With `vaadin-boot` (Jetty), make sure you have re-declared
-> `jakarta.servlet:jakarta.servlet-api` with an explicit `compile` scope, as described in
+> **Warning:** With `vaadin-boot` (Jetty) on Vaadin 25.0 to 25.2.8, make sure you have
+> re-declared `jakarta.servlet:jakarta.servlet-api` with an explicit `compile` scope, as described in
 > [Getting started](getting-started.md#add-the-dependency). Otherwise the assembly plugin resolves runtime
 > scope, `jakarta.servlet-api.jar` is missing from `lib/` in the zip (and from any Docker
-> image built on it), and the app fails to start.
+> image built on it), and the app fails to start. Vaadin 25.2.9 and newer need no workaround.
 
 We'll use two Maven plugins: the [appassembler-maven-plugin](http://www.mojohaus.org/appassembler/appassembler-maven-plugin/)
 to prepare run scripts and the app; and the assembly plugin to create a zip file out of the app.

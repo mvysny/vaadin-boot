@@ -31,8 +31,13 @@ Or Maven:
 </project>
 ```
 
-> **Warning:** **Maven + Jetty only** - if your project imports `vaadin-bom` (every Vaadin
-> Maven app does), you must also re-declare the servlet API with an explicit scope:
+> **Warning:** **Maven + Jetty, Vaadin 25.0 to 25.2.8 only.** Those `vaadin-bom` versions
+> manage `jakarta.servlet-api` to `provided` scope, which overrides the `compile` scope Jetty
+> declares, so nothing ships the servlet API and the app dies at startup with
+> `NoClassDefFoundError: jakarta/servlet/ServletContext` - both under `mvn exec:java` and
+> from the packaged zip. `mvn test` still passes, since Karibu-Testing pulls the servlet API
+> in at test scope. Re-declare the servlet API with an explicit scope; the version keeps
+> coming from `vaadin-bom`:
 > ```xml
 > <dependency>
 >     <groupId>jakarta.servlet</groupId>
@@ -40,27 +45,12 @@ Or Maven:
 >     <scope>compile</scope>
 > </dependency>
 > ```
-> `vaadin-bom` manages `jakarta.servlet-api` to `provided` scope, which is correct for
-> WAR/Spring Boot deployments where the container supplies the servlet API - but Vaadin Boot
-> *is* the container, so nothing supplies it. The managed scope wins over the `compile`
-> scope Jetty declares transitively, and the app dies at startup with
-> `NoClassDefFoundError: jakarta/servlet/ServletContext` - both under `mvn exec:java` and
-> from the packaged zip. `mvn test` still passes, since Karibu-Testing pulls the servlet API
-> in at test scope; a green build is not evidence the app starts. The version above is
-> intentionally omitted - it keeps coming from `vaadin-bom`, only the scope is overridden.
->
-> Unaffected: **`vaadin-boot-tomcat`**, since `tomcat-embed-core` bundles the `jakarta.servlet`
-> classes inside its own jar rather than depending on `jakarta.servlet-api`, so there is no
-> managed artifact for `vaadin-bom` to re-scope. And **Gradle**, since
-> `platform("com.vaadin:vaadin-bom:x.y.z")` contributes version constraints only and does
-> not propagate Maven scopes.
->
-> This cannot be fixed on the Vaadin Boot side, and the two candidate fixes were both tried
-> and rejected: declaring `jakarta.servlet-api` as an explicit `compile` dependency of
-> `vaadin-boot` changes nothing, because the consuming project's `dependencyManagement`
-> overrides scopes throughout the whole dependency graph; and shipping a `vaadin-boot-bom`
-> works only when the app imports it *ahead of* `vaadin-bom` (first import wins), which fails
-> silently the moment someone reorders the two - strictly worse than the three lines above.
+> Vaadin 25.2.9 fixed this upstream ([vaadin/flow-components#10107](https://github.com/vaadin/flow-components/issues/10107)).
+> On 25.2.9 or newer, delete the snippet: `vaadin-bom` no longer manages `jakarta.servlet-api`,
+> so the version-less dependency fails the build with
+> `'dependencies.dependency.version' for jakarta.servlet:jakarta.servlet-api:jar is missing`.
+> `vaadin-boot-tomcat` and Gradle builds were never affected; the details are in
+> [#40](https://github.com/mvysny/vaadin-boot/issues/40).
 
 ## Compatibility chart
 
