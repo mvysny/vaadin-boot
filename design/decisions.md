@@ -22,9 +22,9 @@ both: every app would then resolve a whole second container it never starts, aga
 use what you need**, and unpicking that back down to one would be the user's problem, written in
 exclusion rules. Why not one artifact with two entry points (`JettyVaadinBoot` /
 `TomcatVaadinBoot`): the container would be named in the app's own source, so switching becomes a
-code change instead of a build-file line, and every snippet in the README forks in two. The cost
+code change instead of a build-file line, and every snippet in the manual forks in two. The cost
 we carry: the two `VaadinBoot` classes are kept in API sync by hand, and they are not identical —
-the Jetty one has two extra knobs, listed under *API differences vs. Jetty* in the README.
+the Jetty one has two extra knobs, listed under *API differences vs. Jetty* in `docs/getting-started.md`.
 
 ## D_webroot_marker — Why find the webapp folder by a `webapp/ROOT` marker file rather than by a folder lookup, the main class's location, or the standard `META-INF/resources/`?
 

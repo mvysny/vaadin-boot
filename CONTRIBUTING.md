@@ -29,13 +29,28 @@ Make sure to test the Boot with all example apps, especially the Enter/CTRL+C ha
    * Test both Vaadin UI by opening [http://localhost:8080](http://localhost:8080) in your browser, and also REST via `curl http://localhost:8080/rest`
 5. Unzip `testapp/build/distributions/testapp-*.zip`, then run it and test that both CTRL+C and Enter correctly shuts down the app.
 
+## Documentation
+
+The user manual is in `docs/`, published to [mvysny.github.io/vaadin-boot](https://mvysny.github.io/vaadin-boot/)
+by `.github/workflows/pages.yml` on every push to `main` that touches `docs/`. It's plain Markdown built by
+Jekyll with the [Just the Docs](https://just-the-docs.com/) theme; link between pages as `configuration.md#anchor`,
+which works both on GitHub and on the site. To preview it locally (needs Ruby 3.3+):
+
+```bash
+$ cd docs
+$ bundle install
+$ bundle exec jekyll serve
+```
+
+then open [http://localhost:4000/vaadin-boot/](http://localhost:4000/vaadin-boot/).
+
 # Releasing
 
 To release the library to Maven Central:
 
 1. Run system tests: `./test/system.rb`
 2. Edit `build.gradle.kts` and remove `-SNAPSHOT` in the `version=` stanza, e.g. "1.2.13"
-3. Edit `README.md`: bump the version in the Gradle and Maven install snippets under "Using In Your Apps" to match the release
+3. Bump the version in the install snippets to match the release: the quick start in `README.md`, and the Gradle and Maven snippets in `docs/getting-started.md`
 4. Run `./gradlew clean build publish closeAndReleaseStagingRepositories`
 5. (Optional) watch [Maven Central Publishing Deployments](https://central.sonatype.com/publishing/deployments) as the deployment is published.
 6. Commit with the commit message of simply being the version being released, e.g. "1.2.13"

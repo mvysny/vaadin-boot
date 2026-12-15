@@ -1,0 +1,52 @@
+# The Jekyll config of the Vaadin Boot manual, published to https://mvysny.github.io/vaadin-boot/
+# by .github/workflows/pages.yml. Theme options: https://just-the-docs.com/docs/configuration/
+title: Vaadin Boot
+description: Boots your Vaadin app in embedded Jetty or Tomcat from your main() method quickly and easily, without Spring.
+url: https://mvysny.github.io
+baseurl: /vaadin-boot
+
+theme: just-the-docs
+plugins:
+  - jekyll-relative-links # page.md links work both on GitHub and on the site
+  - jekyll-seo-tag
+  - jekyll-include-cache
+
+permalink: pretty
+relative_links:
+  enabled: true
+  collections: false
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default
+
+sass: # the theme's own Sass trips Dart Sass deprecations; same setting as just-the-docs' own site
+  quiet_deps: true
+  silence_deprecations: ['import']
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+
+search_enabled: true
+heading_anchors: true
+enable_copy_code_button: true
+back_to_top: true
+back_to_top_text: Back to top
+
+aux_links:
+  "Vaadin Boot on GitHub":
+    - https://github.com/mvysny/vaadin-boot
+
+gh_edit_link: true
+gh_edit_link_text: Edit this page on GitHub
+gh_edit_repository: https://github.com/mvysny/vaadin-boot
+gh_edit_branch: main
+gh_edit_source: docs
+gh_edit_view_mode: tree
+
+footer_content: 'Vaadin Boot is distributed under the <a href="https://github.com/mvysny/vaadin-boot/blob/main/LICENSE">MIT license</a>.'

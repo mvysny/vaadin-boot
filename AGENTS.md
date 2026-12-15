@@ -17,7 +17,8 @@ First Principles: you only need a servlet container to run Vaadin apps.
 
 | File | Owns | Loaded |
 |---|---|---|
-| `README.md` | the pitch and the user-facing manual | — |
+| `README.md` | the pitch, a quick start, and the map of the manual | — |
+| `docs/` | the user-facing manual, published as the GitHub Pages site | — |
 | `CONTRIBUTING.md` | how to run the tests by hand, and the release flow | — |
 | `AGENTS.md` (this) | promises, invariants, the module map, conventions, commands | every turn |
 | `design/architecture.md` | how the pieces compose — wiring, dependency direction, the boot and discovery flows; normative | lazy |
@@ -42,7 +43,7 @@ Every fact lives in exactly one of these; the others link to it.
 
 ## Conventions
 
-- **Java 21+, latest Vaadin (24.x believed to work), `jakarta.servlet`.** Older lines are v10–v13 on Java 11/17; the compatibility chart is in `README.md`.
+- **Java 21+, latest Vaadin (24.x believed to work), `jakarta.servlet`.** Older lines are v10–v13 on Java 11/17; the compatibility chart is in `docs/getting-started.md`.
 - **External versions live in `gradle/libs.versions.toml`**, never in a subproject's `build.gradle.kts`; the project version is `allprojects { version = }` in the root one, `-SNAPSHOT` meaning unreleased.
 - **Every publishable subproject calls `configureMavenCentral(artifactId)`** — the root's extension function wires the sources/javadoc jars, the POM and GPG signing; artifactId = module name, group `com.github.mvysny.vaadin-boot`.
 - **A container upgrade is not committed until `./test/system.rb` is green.** The system tests are the release gate.
@@ -56,6 +57,7 @@ Every fact lives in exactly one of these; the others link to it.
 - `./gradlew :testapp:run` — run one testapp locally on port 8080.
 - `./test/system.rb` — the system tests; needs Ruby 3.3+, runs from any directory. The release gate; CI runs it after the production build.
 - `./design/verify_design_tripwires.sh` — the doc-layer tripwire; runs as part of `./gradlew check`, and in its own CI job.
+- `cd docs && bundle install && bundle exec jekyll serve` — preview the manual at http://localhost:4000/vaadin-boot/; `.github/workflows/pages.yml` publishes it on every push to `main` that touches `docs/`.
 
 ## Skills this project follows
 

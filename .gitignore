@@ -15,3 +15,9 @@ bin
 .project
 
 .vscode
+
+# Jekyll, when previewing docs/ locally
+/docs/_site
+/docs/.jekyll-cache
+/docs/.bundle
+/docs/vendor

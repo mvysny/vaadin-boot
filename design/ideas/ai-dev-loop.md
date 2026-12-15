@@ -85,7 +85,7 @@ cannot.**
   daemon. Rejected in advance: the protocol and daemon are documented as "internal use only, may
   be renamed or removed", and a loop is a big thing to own — against "you only use what you
   need".
-- **C. Interim: document "want `vaadin-dev`? build with Maven"** in the README, and point to a
+- **C. Interim: document "want `vaadin-dev`? build with Maven"** in the manual (`docs/`), and point to a
   Maven example project (mvysny/vaadin-boot-example-maven).
 
 Lean: C now, A filed upstream (#26893), never B. Watch #26893; once it lands, the Gradle testapps
@@ -118,7 +118,7 @@ That lives outside this repo.
 ## When this graduates
 
 - How to use `vaadin-dev` with Vaadin Boot (Maven only, 25.3+, `--jvm-args` for the port) →
-  `README.md`.
+  `docs/development.md`.
 - Why no Gradle loop of our own (option B) → a `D_` in `design/decisions.md`.
 - The banner change, if made → javadoc on `VaadinBootBase.start()` saying the
   `"… started on port"` line is read by `vaadin-dev`.
