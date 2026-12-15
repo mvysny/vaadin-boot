@@ -140,12 +140,11 @@ class MyServlet extends VaadinServlet {}
 #### API differences vs. Jetty
 
 `vaadin-boot-tomcat`'s `VaadinBoot` class only exposes the shared `VaadinBootBase`
-methods — port, host, context root, `localhostOnly`, `openBrowserInDevMode`, plus the
-`run()` / `start()` / `stop()` lifecycle methods. The Jetty-only methods aren't
+methods — port, host, context root, `localhostOnly`, `openBrowserInDevMode`, `scanTestClasspath`,
+plus the `run()` / `start()` / `stop()` lifecycle methods. The Jetty-only methods aren't
 available on Tomcat:
 
 - `disableClasspathScanning()` — Tomcat always scans.
-- `scanTestClasspath()` — not supported.
 - `useVirtualThreadsIfAvailable()` — Tomcat manages its own threads.
 
 Env-variable / system-property configuration and servlet auto-discovery work
@@ -502,11 +501,9 @@ The [Vaadin Gradle Plugin](https://vaadin.com/docs/latest/flow/guide/start/gradl
 is used to package all JavaScript stuff into a JavaScript bundle. See the Plugin
 home page for more details.
 
-> **Info:** **Eclipse**+BuildShip may need a workaround in order for this project to work,
-> please see [this vaadin thread](https://vaadin.com/forum/thread/18241436) for more info.
-> This applies to **Visual Studio Code** as well since it also uses Eclipse bits and BuildShip
-> underneath - see [Bug #4](https://github.com/mvysny/vaadin14-embedded-jetty-gradle/issues/4)
-> for more details.
+> **Info:** Running `main()` from **Eclipse** or **Visual Studio Code** (both import Gradle
+> projects through Buildship) needs Vaadin Boot 13.9 or newer: older versions don't scan
+> Buildship's `bin/main` folder and find no routes, see [#42](https://github.com/mvysny/vaadin-boot/issues/42).
 
 ### Maven
 
@@ -658,8 +655,17 @@ new VaadinBoot().localhostOnly().setPort(8081).run();
 | Listen interface         | `setListenOn(String)` / `listenOn(String)` / `localhostOnly()` | `SERVER_ADDRESS`              | `server.address`              | all interfaces |
 | Context root             | `setContextRoot(String)` / `withContextRoot(String)`           | `SERVER_SERVLET_CONTEXT_PATH` | `server.servlet.context-path` | `""` (root)    |
 | Open browser in dev mode | `openBrowserInDevMode(boolean)`                                | —                             | —                             | `true`         |
+| Also scan test output    | `scanTestClasspath()`                                          | —                             | —                             | `false`        |
 
 > Note: Vaadin Boot 13.1 and older honored `SERVER_SERVLET_CONTEXT-PATH` instead of `SERVER_SERVLET_CONTEXT_PATH`.
+
+In development, Vaadin Boot scans every folder on the classpath for routes, servlets and listeners,
+except test output — `target/test-classes`, Gradle's `test` source set, and their IDE counterparts —
+unless you call `scanTestClasspath()`, e.g. for an add-on whose demo routes live in `src/test/java`.
+
+> Note: Vaadin Boot 13.8 and older scanned only folders with `/classes/` in their path: Gradle's test
+> classes even without `scanTestClasspath()`, but not Eclipse's or VS Code's `bin/main`, and
+> `scanTestClasspath()` was Jetty-only.
 
 You can not pass Java system properties to your app run scripts directly, since they will be treated as program parameters. Instead, pass them via the `JAVA_OPTS` env variable (only works with scripts created by Gradle):
 
@@ -672,7 +678,6 @@ These methods live on `vaadin-boot`'s `VaadinBoot` (not on the shared `VaadinBoo
 | Setting                        | Fluent method                                                      | Default |
 |--------------------------------|--------------------------------------------------------------------|---------|
 | Disable classpath scanning     | `disableClasspathScanning()` / `disableClasspathScanning(boolean)` | `false` |
-| Also scan test classpath       | `scanTestClasspath()`                                              | `false` |
 | Use virtual threads on JDK 21+ | `useVirtualThreadsIfAvailable(boolean)`                            | `true`  |
 
 #### Lifecycle methods

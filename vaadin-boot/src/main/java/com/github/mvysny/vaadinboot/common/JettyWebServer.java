@@ -163,10 +163,10 @@ public class JettyWebServer implements WebServer {
             // com.vaadin.flow.server.startup.ServletContextListeners.
             // See also https://mvysny.github.io/vaadin-lookup-vs-instantiator/
             // Jetty documentation: https://www.eclipse.org/jetty/documentation/jetty-12/operations-guide/index.html#og-annotations-scanning
-            String pattern = ".*\\.jar|.*/classes/.*";
-            if (cfg.isScanTestClasspath()) {
-                pattern += "|.*/test-classes/.*";
-            }
+            // Every jar and every folder (a folder's URI ends with a slash); test output only on request.
+            final String pattern = cfg.isScanTestClasspath()
+                    ? ".*\\.jar|.*/"
+                    : ".*\\.jar|(?!" + Env.TEST_OUTPUT_FOLDER.pattern() + "$).*/";
             context.setAttribute(MetaInfConfiguration.CONTAINER_JAR_PATTERN, pattern);
             // must be set to true, to enable classpath scanning:
             // https://eclipse.dev/jetty/documentation/jetty-12/operations-guide/index.html#og-annotations-scanning

@@ -67,6 +67,11 @@ public abstract class VaadinBootBase<THIS extends VaadinBootBase<THIS>> {
     private boolean openBrowserInDevMode = true;
 
     /**
+     * See {@link #scanTestClasspath()}.
+     */
+    private boolean scanTestClasspath = false;
+
+    /**
      * Creates new Vaadin Boot instance.
      * @param webServer the underlying web server.
      */
@@ -226,6 +231,30 @@ public abstract class VaadinBootBase<THIS extends VaadinBootBase<THIS>> {
      */
     public boolean isOpenBrowserInDevMode() {
         return openBrowserInDevMode;
+    }
+
+    /**
+     * Also scans the test output folders ({@link Env#TEST_OUTPUT_FOLDER}) for routes, servlets and listeners.
+     * For a launcher in <code>src/test/java</code> with the routes beside it, as Vaadin add-ons often have
+     * (<a href="https://github.com/mvysny/vaadin-boot/issues/15">#15</a>):
+     * <pre>{@code
+     * new VaadinBoot().scanTestClasspath().run();
+     * }</pre>
+     * Ignored when Jetty's {@code disableClasspathScanning()} is on.
+     * @return this
+     */
+    @NotNull
+    public THIS scanTestClasspath() {
+        scanTestClasspath = true;
+        return getThis();
+    }
+
+    /**
+     * See {@link #scanTestClasspath()}.
+     * @return if true, the test output folders are scanned too. Defaults to false.
+     */
+    public boolean isScanTestClasspath() {
+        return scanTestClasspath;
     }
 
     /**

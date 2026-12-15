@@ -24,4 +24,4 @@ exclusion rules. Why not one artifact with two entry points (`JettyVaadinBoot` /
 `TomcatVaadinBoot`): the container would be named in the app's own source, so switching becomes a
 code change instead of a build-file line, and every snippet in the README forks in two. The cost
 we carry: the two `VaadinBoot` classes are kept in API sync by hand, and they are not identical —
-the Jetty one has three extra knobs, listed under *API differences vs. Jetty* in the README.
+the Jetty one has two extra knobs, listed under *API differences vs. Jetty* in the README.

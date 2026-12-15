@@ -140,7 +140,7 @@ public class TomcatWebServer implements WebServer {
         final WebResourceRoot root = new StandardRoot(ctx);
         // configure static file serving here.
         addStaticWebapp(root);
-        enableClasspathScanning(root);
+        enableClasspathScanning(root, configuration.isScanTestClasspath());
         ctx.setResources(root);
         registerVaadinServletDeployer(ctx);
         return ctx;
@@ -169,12 +169,13 @@ public class TomcatWebServer implements WebServer {
      * {@code VaadinServlet}) — that lives in <code>flow-server.jar</code>, which is
      * never mounted here; see {@link #registerVaadinServletDeployer(Context)}.
      * @param root the virtual WAR
+     * @param scanTestClasspath also mount the test output, see {@link VaadinBootBase#scanTestClasspath()}.
      * @throws IOException on I/O error.
      */
-    protected void enableClasspathScanning(@NotNull WebResourceRoot root) throws IOException {
+    protected void enableClasspathScanning(@NotNull WebResourceRoot root, boolean scanTestClasspath) throws IOException {
         // we need to add your app's classes to Tomcat to enable classpath scanning, in order to
         // auto-discover app @WebServlet and @WebListener.
-        final Set<File> classesDirOrFolders = Env.findClassesJarOrFolder(webRoot);
+        final Set<File> classesDirOrFolders = Env.findClassesJarOrFolder(webRoot, scanTestClasspath);
         log.info("Classpath scanning enabled for " + classesDirOrFolders);
         if (classesDirOrFolders.isEmpty()) {
             throw new IllegalStateException("Invalid state: no class folders found");
@@ -201,7 +202,7 @@ public class TomcatWebServer implements WebServer {
      * is auto-deployed even when the app declares no servlet of its own — matching the Jetty behavior.
      * <br/>
      * Why register it by hand instead of letting it be scanned: embedded Tomcat scans the app's own classes
-     * (mounted at <code>WEB-INF/classes</code>, see {@link #enableClasspathScanning(WebResourceRoot)}) but not
+     * (mounted at <code>WEB-INF/classes</code>, see {@link #enableClasspathScanning(WebResourceRoot, boolean)}) but not
      * <code>flow-server.jar</code>, where this <code>@WebListener</code> lives — so without this, Tomcat serves 404.
      * <br/>
      * Why a listener and not a {@code ServletContainerInitializer}: {@code ServletDeployer} needs Vaadin's

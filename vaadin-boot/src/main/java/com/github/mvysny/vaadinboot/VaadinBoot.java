@@ -29,17 +29,6 @@ public class VaadinBoot extends VaadinBootBase<VaadinBoot> {
     private boolean disableClasspathScanning = false;
 
     /**
-     * If true, the test classpath will also be scanned for annotations. Defaults to false.
-     * <br/>
-     * Only set to true if you have Vaadin routes in <code>src/test/java/</code> - it's
-     * a bit of an antipattern but quite common with Vaadin addons. See
-     * <a href="https://github.com/mvysny/vaadin-boot/issues/15">Issue #15</a> for more details.
-     * <br/>
-     * Ignored if {@link #disableClasspathScanning} is true.
-     */
-    private boolean isScanTestClasspath = false;
-
-    /**
      * If true and we're running on JDK 21+, we'll configure Jetty to take advantage
      * of virtual threads.
      * <br/>
@@ -88,30 +77,6 @@ public class VaadinBoot extends VaadinBootBase<VaadinBoot> {
      */
     public boolean isDisableClasspathScanning() {
         return disableClasspathScanning;
-    }
-
-    /**
-     * When called, the test classpath will also be scanned for annotations. Defaults to false.
-     * <br/>
-     * Use only in case when you have Vaadin routes in <code>src/test/java/</code> - it's
-     * a bit of an antipattern but quite common with Vaadin addons. See
-     * <a href="https://github.com/mvysny/vaadin-boot/issues/15">Issue #15</a> for more details.
-     * <br/>
-     * Ignored if {@link #disableClasspathScanning} is true.
-     * @return this
-     */
-    @NotNull
-    public VaadinBoot scanTestClasspath() {
-        isScanTestClasspath = true;
-        return this;
-    }
-
-    /**
-     * See {@link #scanTestClasspath()}.
-     * @return if true, the test classpath will also be scanned for annotations. Defaults to false.
-     */
-    public boolean isScanTestClasspath() {
-        return isScanTestClasspath;
     }
 
     /**

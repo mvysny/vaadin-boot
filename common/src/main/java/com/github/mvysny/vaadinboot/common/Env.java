@@ -14,6 +14,7 @@ import java.util.Arrays;
 import java.util.Objects;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.function.Predicate;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
@@ -229,19 +230,46 @@ public final class Env {
     }
 
     /**
-     * Returns a set of folders or jar files with app's classes. Only this project's
-     * modules and submodules are considered - third-party dependencies are never present.
+     * Matches the {@code file:} URI of a build tool's test output folder, which ends with a slash; such
+     * folders are scanned only with {@link VaadinBootBase#scanTestClasspath()}. Matched, by tool:
+     * <pre>
+     * file:/.../target/test-classes/                     Maven
+     * file:/.../build/classes/kotlin/test/               Gradle, any language
+     * file:/.../build/resources/test/                    Gradle
+     * file:/.../bin/test/                                Buildship: Eclipse, VS Code
+     * file:/.../out/test/classes/, .../out/test/mymod/   IntelliJ IDEA's own build
+     * </pre>
+     * Only the {@code test} source set counts: Gradle's {@code integrationTest} and the like are scanned.
+     * <h4>Implementation detail</h4>
+     * Why not list the main output folders instead: every build tool lets a project move them, and a
+     * folder missing from such a list silently loses its routes, as Buildship's {@code bin/main} did
+     * (<a href="https://github.com/mvysny/vaadin-boot/issues/42">#42</a>). A moved test folder merely gets scanned.
+     */
+    @NotNull
+    public static final Pattern TEST_OUTPUT_FOLDER =
+            Pattern.compile(".*/(test-classes|classes/[^/]+/test|resources/test|bin/test|out/test/[^/]+)/");
+
+    private static boolean isTestOutput(@NotNull File folder) {
+        // File.toURI() ends an existing folder's URI with a slash, as the pattern expects.
+        return TEST_OUTPUT_FOLDER.matcher(folder.toURI().toString()).matches();
+    }
+
+    /**
+     * Returns the jar or the folders with the app's own classes, to scan for annotations: in production
+     * the app's jar, in development every folder on the classpath, since third-party dependencies come as jars.
      * @param webRoot produced by {@link #findWebRoot()}.
+     * @param includeTestOutput also return the folders {@link #TEST_OUTPUT_FOLDER} matches.
      * @return a set of folders, or a set of a single jar file. Never empty, never contains non-existing files.
      * @throws IOException if the detection fails.
      */
     @NotNull
-    public static Set<File> findClassesJarOrFolder(@NotNull URL webRoot) throws IOException {
+    public static Set<File> findClassesJarOrFolder(@NotNull URL webRoot, boolean includeTestOutput) throws IOException {
         if (!isDevelopmentEnvironment) {
             // when running from a zip file, we expect classes and resources
             // to be packaged into the same jar.
             return Set.of(findResourcesJarOrFolder(webRoot));
         }
+        final Predicate<File> isScanned = it -> it.isDirectory() && (includeTestOutput || !isTestOutput(it));
 
         // Approach 1: analyze the classpath
         final String classpath = System.getProperty("java.class.path");
@@ -250,7 +278,7 @@ public final class Env {
             final Set<File> foldersOnClasspath = Arrays.stream(entries)
                     .filter(it -> !it.isBlank())
                     .map(File::new)
-                    .filter(it -> it.exists() && it.isDirectory() && it.getAbsolutePath().contains("/classes"))
+                    .filter(isScanned)
                     .collect(Collectors.toSet());
             if (!foldersOnClasspath.isEmpty()) {
                 return foldersOnClasspath;
@@ -263,7 +291,7 @@ public final class Env {
             final URL[] urls = ((URLClassLoader) contextClassLoader).getURLs();
             final Set<File> foldersOnClasspath = Arrays.stream(urls)
                     .map(Util::toFile)
-                    .filter(it -> it != null && it.exists() && it.isDirectory() && it.getAbsolutePath().contains("/classes"))
+                    .filter(it -> it != null && isScanned.test(it))
                     .collect(Collectors.toSet());
             if (!foldersOnClasspath.isEmpty()) {
                 return foldersOnClasspath;
