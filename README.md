@@ -1,3 +1,5 @@
+<img src="docs/assets/images/vaadin-boot-icon.svg" alt="Vaadin Boot icon" width="96">
+
 # Vaadin Boot
 
 [![Maven Central](https://img.shields.io/maven-central/v/com.github.mvysny.vaadin-boot/vaadin-boot?label=vaadin-boot)](https://central.sonatype.com/artifact/com.github.mvysny.vaadin-boot/vaadin-boot)

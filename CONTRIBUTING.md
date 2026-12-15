@@ -44,6 +44,10 @@ $ bundle exec jekyll serve
 
 then open [http://localhost:4000/vaadin-boot/](http://localhost:4000/vaadin-boot/).
 
+The project icon lives in `docs/assets/images/`: `vaadin-boot-icon.svg`, plus `vaadin-boot-icon-16.svg`, the same
+mark redrawn on the 16 px pixel grid. `docs/favicon.ico` holds three PNG frames rendered from them: the 16 px one
+from `vaadin-boot-icon-16.svg`, the 32 and 48 px ones from `vaadin-boot-icon.svg`.
+
 # Releasing
 
 To release the library to Maven Central:

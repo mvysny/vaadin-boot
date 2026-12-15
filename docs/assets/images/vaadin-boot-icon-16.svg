@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- vaadin-boot-icon.svg drawn on the 16 px grid for the favicon's 16 px frame: 1 px braces, crisp at that size -->
+  <title>Vaadin Boot</title>
+  <rect width="16" height="16" rx="3" fill="#3266e4"/>
+  <g fill="#fff" shape-rendering="crispEdges">
+    <rect x="4" y="3" width="2" height="1"/>
+    <rect x="3" y="4" width="1" height="3"/>
+    <rect x="2" y="7" width="1" height="2"/>
+    <rect x="3" y="9" width="1" height="3"/>
+    <rect x="4" y="12" width="2" height="1"/>
+    <rect x="10" y="3" width="2" height="1"/>
+    <rect x="12" y="4" width="1" height="3"/>
+    <rect x="13" y="7" width="1" height="2"/>
+    <rect x="12" y="9" width="1" height="3"/>
+    <rect x="10" y="12" width="2" height="1"/>
+  </g>
+  <path d="M6 5v6l4.5-3z" fill="#fff"/>
+</svg>
