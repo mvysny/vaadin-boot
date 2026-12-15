@@ -31,7 +31,7 @@ Add the dependency (Gradle shown; Maven, Tomcat and the one Maven pitfall are in
 
 ```groovy
 dependencies {
-    implementation("com.github.mvysny.vaadin-boot:vaadin-boot:13.8")
+    implementation("com.github.mvysny.vaadin-boot:vaadin-boot:13.9")
 }
 ```
 

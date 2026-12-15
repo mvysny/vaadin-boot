@@ -15,7 +15,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.github.mvysny.vaadin-boot:vaadin-boot:13.8")
+    implementation("com.github.mvysny.vaadin-boot:vaadin-boot:13.9")
 }
 ```
 Or Maven:
@@ -25,7 +25,7 @@ Or Maven:
         <dependency>
             <groupId>com.github.mvysny.vaadin-boot</groupId>
             <artifactId>vaadin-boot</artifactId>
-            <version>13.8</version>
+            <version>13.9</version>
         </dependency>
     </dependencies>
 </project>
@@ -99,7 +99,7 @@ To run your app with Tomcat, make sure to use Vaadin-Boot 13.0 or higher; depend
 
 ```groovy
 dependencies {
-    implementation("com.github.mvysny.vaadin-boot:vaadin-boot-tomcat:13.8")
+    implementation("com.github.mvysny.vaadin-boot:vaadin-boot-tomcat:13.9")
 }
 ```
 
@@ -108,7 +108,7 @@ Or Maven:
 <dependency>
     <groupId>com.github.mvysny.vaadin-boot</groupId>
     <artifactId>vaadin-boot-tomcat</artifactId>
-    <version>13.8</version>
+    <version>13.9</version>
 </dependency>
 ```
 
