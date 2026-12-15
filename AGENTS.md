@@ -29,7 +29,7 @@ Every fact lives in exactly one of these; the others link to it.
 ## Invariants
 
 - **An app depends on exactly one container module.** Both publish `com.github.mvysny.vaadinboot.VaadinBoot`, so both on the classpath is two identically-named classes. See `D_two_container_artifacts`.
-- **Every module that boots has an empty `src/main/resources/webapp/ROOT`** (test modules: `src/test/resources/`) — `Env.findWebRoot()` locates the webapp folder by that marker and throws without it.
+- **Every module that boots has an empty `src/main/resources/webapp/ROOT`** (test modules: `src/test/resources/`) — `Env.findWebRoot()` locates the webapp folder by that marker and throws without it. See `D_webroot_marker`.
 - **`common/` names no Jetty or Tomcat type.** The seam is the `WebServer` interface; the composition is in `design/architecture.md`.
 
 ## Module map

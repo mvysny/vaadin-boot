@@ -25,3 +25,16 @@ exclusion rules. Why not one artifact with two entry points (`JettyVaadinBoot` /
 code change instead of a build-file line, and every snippet in the README forks in two. The cost
 we carry: the two `VaadinBoot` classes are kept in API sync by hand, and they are not identical —
 the Jetty one has two extra knobs, listed under *API differences vs. Jetty* in the README.
+
+## D_webroot_marker — Why find the webapp folder by a `webapp/ROOT` marker file rather than by a folder lookup, the main class's location, or the standard `META-INF/resources/`?
+
+The marker is the app naming which classpath entry is its own, and nothing else answers that
+reliably. A classpath lookup finds files, not folders: `getResource("webapp/")` finds a folder in
+a jar only when the jar carries an entry for it ([jetty#4173](https://github.com/jetty/jetty.project/issues/4173)),
+and git can't hold an empty `webapp/` anyway. The main class's location misses twice: Gradle's dev
+run keeps resources in `build/resources/main`, apart from the classes, and a small launcher jar may
+hold the main class while the app's resources sit in another jar. Serving every
+`META-INF/resources/` needs no marker — Jetty already merges the ones it scans — but in `HashSet`
+order, so a dependency upgrade could silently shadow one of the app's files; `webapp/` is the base
+resource and always wins. The cost we carry: one file per app, and a startup exception naming it
+when it is missing.
