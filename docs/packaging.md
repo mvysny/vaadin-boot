@@ -46,10 +46,20 @@ home page for more details.
 > scope, `jakarta.servlet-api.jar` is missing from `lib/` in the zip (and from any Docker
 > image built on it), and the app fails to start. Vaadin 25.2.9 and newer need no workaround.
 
-We'll use two Maven plugins: the [appassembler-maven-plugin](http://www.mojohaus.org/appassembler/appassembler-maven-plugin/)
-to prepare run scripts and the app; and the assembly plugin to create a zip file out of the app.
+The [maven-assembly-plugin](https://maven.apache.org/plugins/maven-assembly-plugin/) packages the app the way
+Gradle does: a zip file with all jar dependencies in `lib/` and a run script in `bin/`. The
+`appassembler-maven-plugin`, which used to generate the run script, is archived; the script is short enough
+to keep in your project.
 
-To configure the assembly plugin, create the `src/main/assembly/zip.xml` file with the following contents:
+Create the run script, `src/main/scripts/app` (for bash; there is no Windows `.bat` counterpart):
+```bash
+#!/bin/bash
+# The quotes leave lib/* for java to expand: the shell would pass the jars as separate arguments.
+# exec: java replaces bash and so receives SIGTERM itself, e.g. from `docker stop`, and shuts down cleanly
+exec java -cp "$(dirname "$0")/../lib/*" com.yourapp.Main "$@"
+```
+
+Then create the `src/main/assembly/zip.xml` file with the following contents:
 ```xml
 <assembly xmlns="http://maven.apache.org/ASSEMBLY/2.0.0"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -59,37 +69,40 @@ To configure the assembly plugin, create the `src/main/assembly/zip.xml` file wi
         <format>zip</format>
     </formats>
     <includeBaseDirectory>false</includeBaseDirectory>
+    <!-- The run script goes to bin/, executable -->
     <fileSets>
         <fileSet>
-            <directory>target/appassembler</directory>
-            <outputDirectory>/</outputDirectory>
+            <directory>${project.basedir}/src/main/scripts</directory>
+            <outputDirectory>bin</outputDirectory>
             <fileMode>0755</fileMode>
         </fileSet>
     </fileSets>
+    <!-- The app's jar and its runtime dependencies go to lib/, without Vaadin's development-mode tooling -->
+    <dependencySets>
+        <dependencySet>
+            <outputDirectory>lib</outputDirectory>
+            <unpack>false</unpack>
+            <useTransitiveFiltering>true</useTransitiveFiltering>
+            <excludes>
+                <exclude>com.vaadin:vaadin-dev</exclude>
+            </excludes>
+        </dependencySet>
+    </dependencySets>
 </assembly>
 ```
 
 Then configure the plugins in your `pom.xml`:
 ```xml
 <plugins>
-    <!-- creates an executable app -->
+    <!-- builds the production JavaScript bundle -->
     <plugin>
-        <groupId>org.codehaus.mojo</groupId>
-        <artifactId>appassembler-maven-plugin</artifactId>
-        <version>2.1.0</version>
-        <configuration>
-            <programs>
-                <program>
-                    <mainClass>com.vaadin.starter.skeleton.Main</mainClass>
-                    <name>app</name>
-                </program>
-            </programs>
-        </configuration>
+        <groupId>com.vaadin</groupId>
+        <artifactId>vaadin-maven-plugin</artifactId>
+        <version>${vaadin.version}</version>
         <executions>
             <execution>
-                <phase>package</phase>
                 <goals>
-                    <goal>assemble</goal>
+                    <goal>build-frontend</goal>
                 </goals>
             </execution>
         </executions>
@@ -97,7 +110,7 @@ Then configure the plugins in your `pom.xml`:
     <!-- creates the "zip" distribution -->
     <plugin>
         <artifactId>maven-assembly-plugin</artifactId>
-        <version>3.2.0</version>
+        <version>3.8.0</version>
         <configuration>
             <descriptors>
                 <descriptor>src/main/assembly/zip.xml</descriptor>
@@ -116,14 +129,21 @@ Then configure the plugins in your `pom.xml`:
 </plugins>
 ```
 
+If you start the app from `lib/` without the run script, for example from a Heroku `Procfile`, quote the classpath
+there too: `java -cp 'path/to/lib/*' com.yourapp.Main`. Without the quotes the shell expands `lib/*`, and java
+takes the second jar for the main class: `Could not find or load main class`.
+
+> **Warning:** Don't run a Jetty-based app via `java -jar` with a `Class-Path` in the jar's manifest: Jetty starts and
+> even answers with HTTP 200, but Vaadin's servlet is not deployed and you get a directory listing instead of your app.
+
 You can also use the `exec-maven-plugin` to run your app easily from Maven:
 ```xml
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
-                <version>1.6.0</version>
+                <version>3.8.0</version>
                 <configuration>
-                    <mainClass>com.vaadin.starter.skeleton.Main</mainClass>
+                    <mainClass>com.yourapp.Main</mainClass>
                 </configuration>
             </plugin>
 ```
@@ -140,17 +160,16 @@ All Vaadin apps follow the following convention when building for production:
 
 * Gradle: build your app with `./gradlew clean build -Pvaadin.productionMode`. Vaadin Gradle Plugin
   will automatically build your app in production mode and package the
-  `META-INF/VAADIN/config/flow-build-info.json` token with `"productionMode":true` (unlike Maven,
-  the Gradle build does not add the `flow-server-production-mode.jar` marker).
-* Maven: build your app with `mvn -C clean package -Pproduction`. You need to add the `production`
-   profile which handles everything correctly when activated. Please see example apps for details.
+  `META-INF/VAADIN/config/flow-build-info.json` token with `"productionMode":true`.
+* Maven: build your app with `mvn -C clean package`. The `build-frontend` goal [configured above](#maven) runs in every
+  build and packages the same token, so no `production` profile is needed. If your `pom.xml` configures the goal in
+  such a profile, as older projects do, add `-Pproduction`.
 
 In both cases, the JavaScript bundle is built at build time as opposed at runtime with devmode.
 You can easily verify that your app has been built in production mode:
 
 * When you run the app, Vaadin will log to stdout that it's running in production mode
 * The `yourapp.jar/META-INF/VAADIN/config/flow-build-info.json` will say `"productionMode":true`
-  (with Maven the `flow-server-production-mode.jar` marker jar is packaged into the zip instead)
 * There are JavaScript files in `yourapp.jar/META-INF/VAADIN/webapp/VAADIN/build/` (this applies to Vaadin 23+; for Vaadin 14 the file structure is a bit different)
     * Read more at [Vaadin: The missing guide](https://mvysny.github.io/Vaadin-the-missing-guide/), the "production" mode.
 

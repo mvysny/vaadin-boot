@@ -28,7 +28,7 @@ To run the app from your IDE (we recommend using [Intellij IDEA](https://www.jet
 
 When deploying your app to production: see [Packaging](packaging.md#production). In short:
 
-1. Build your app in production mode, via `./gradlew clean build -Pvaadin.productionMode` or `./mvnw -C clean package -Pproduction`.
+1. Build your app in production mode, via `./gradlew clean build -Pvaadin.productionMode` or `./mvnw -C clean package`.
 2. The build of your app should produce a zip file; unzip the file and launch the run script.
 
 ## Shutting down
