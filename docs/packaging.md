@@ -129,9 +129,16 @@ Then configure the plugins in your `pom.xml`:
 </plugins>
 ```
 
-If you start the app from `lib/` without the run script, for example from a Heroku `Procfile`, quote the classpath
-there too: `java -cp 'path/to/lib/*' com.yourapp.Main`. Without the quotes the shell expands `lib/*`, and java
+If you start the app from `lib/` without the run script, quote the classpath there too:
+`java -cp 'path/to/lib/*' com.yourapp.Main`. Without the quotes the shell expands `lib/*`, and java
 takes the second jar for the main class: `Could not find or load main class`.
+
+In a Heroku `Procfile`, start the run script instead: herokuish, which runs the `Procfile` on self-hosted platforms,
+evaluates the line twice and expands `lib/*` even in quotes. Add `<format>dir</format>` to the formats in `zip.xml`, which
+leaves the unpacked app in `target/`, and pass the JVM options via `JDK_JAVA_OPTIONS`:
+```
+web: env SERVER_PORT=$PORT JDK_JAVA_OPTIONS=-Xmx200m target/yourapp-1.0-SNAPSHOT-zip/bin/app
+```
 
 > **Warning:** Don't run a Jetty-based app via `java -jar` with a `Class-Path` in the jar's manifest: Jetty starts and
 > even answers with HTTP 200, but Vaadin's servlet is not deployed and you get a directory listing instead of your app.
