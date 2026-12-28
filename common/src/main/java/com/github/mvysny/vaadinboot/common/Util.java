@@ -6,6 +6,7 @@ import org.jetbrains.annotations.Nullable;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.charset.Charset;
 
@@ -38,7 +39,7 @@ public final class Util {
 
     /**
      * If given URL is a <code>file://</code> URL, converts it to
-     * {@link File}.
+     * {@link File}, decoding the URL-encoded characters such as <code>%20</code>.
      * @param url the URL to convert to.
      * @return {@link File} if the URL is a local URL, null if it's a remote URL.
      */
@@ -47,8 +48,12 @@ public final class Util {
         if (!"file".equalsIgnoreCase(url.getProtocol())) {
             return null;
         }
-        final String fileName = url.getFile().replace('/', File.separatorChar);
-        return new File(fileName);
+        try {
+            return new File(url.toURI());
+        } catch (URISyntaxException | IllegalArgumentException e) {
+            // not a valid file URI, e.g. File.toURL() leaves spaces unencoded: take the path as it is.
+            return new File(url.getFile().replace('/', File.separatorChar));
+        }
     }
 
     /**
