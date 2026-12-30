@@ -6,6 +6,10 @@ require_relative 'myproc'
 require 'net/http'
 require 'uri'
 
+# The port the apps listen on. They read SERVER_PORT too, and inherit it from this script.
+PORT = Integer(ENV.fetch('SERVER_PORT', '8080'))
+BASE_URL = "http://localhost:#{PORT}"
+
 # Sends HTTP GET from given URL. Raises an exception if anything is off.
 def wget(url)
   uri = URI(url)
@@ -72,11 +76,11 @@ end
 def test_project(project, &block)
   # Happy test path: tests that the app runs and can be stopped via Enter
   build_and_run(project) do |p|
-    puts "#{project}: Checking that Vaadin is up at localhost:8080"
-    body = wget('http://localhost:8080')
+    puts "#{project}: Checking that Vaadin is up at #{BASE_URL}"
+    body = wget(BASE_URL)
     raise 'Not a Vaadin index.ts' unless body.include? 'window.Vaadin'
 
-    puts "#{project}: http://localhost:8080: OK"
+    puts "#{project}: #{BASE_URL}: OK"
 
     # Any optional additional testing
     block&.call
@@ -102,13 +106,13 @@ end
 test_project 'testapp'
 test_project 'testapp-tomcat'
 test_project 'testapp-kotlin' do
-  rest = wget('http://localhost:8080/rest')
+  rest = wget("#{BASE_URL}/rest")
   raise "Got #{rest}" unless rest == 'Hello!'
 
   puts 'testapp-kotlin: REST ok'
 end
 test_project 'testapp-kotlin-tomcat' do
-  rest = wget('http://localhost:8080/rest')
+  rest = wget("#{BASE_URL}/rest")
   raise "Got #{rest}" unless rest == 'Hello!'
 
   puts 'testapp-kotlin-tomcat: REST ok'

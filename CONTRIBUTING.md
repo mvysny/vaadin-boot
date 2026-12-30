@@ -18,6 +18,8 @@ To run the tests:
 $ ./test/system.rb
 ```
 
+If port 8080 is taken, pick another one: `SERVER_PORT=18080 ./test/system.rb`.
+
 ### Manual Tests
 
 Make sure to test the Boot with all example apps, especially the Enter/CTRL+C handling:
