@@ -20,7 +20,7 @@ to build your app:
 plugins {
     id 'java'
     id 'application'
-    id 'com.vaadin' version '25.1.1' // latest: https://plugins.gradle.org/plugin/com.vaadin
+    id 'com.vaadin' version '25.4.1' // latest: https://plugins.gradle.org/plugin/com.vaadin
 }
 application {
     mainClass = "com.yourapp.Main"

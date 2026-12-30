@@ -136,7 +136,7 @@ public class Bootstrap implements ServletContextListener {
 
 Vaadin-Boot is using the [slf4j](https://www.slf4j.org/) logging framework by default, and your
 apps should use it too. We initially recommend you to use the SLF4J [SimpleLogger](https://www.slf4j.org/api/org/slf4j/simple/SimpleLogger.html)
-logger (use it by adding this dependency to your project: `implementation("org.slf4j:slf4j-simple:2.0.6")`.
+logger (use it by adding this dependency to your project: `implementation("org.slf4j:slf4j-simple:2.0.20")`.
 
 You can configure SimpleLogger with the following file (placed into `src/main/resources/simplelogger.properties`):
 ```properties
